@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 
+import { Providers } from "@/components/shared/providers";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { site } from "@/lib/site";
 
@@ -33,9 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${plexMono.variable}`}>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
-        {/* Pages render their own <main>, so the prototype's top bar can sit outside it */}
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+        <Providers>
+          {/* Pages render their own <main>, so the prototype's top bar can sit outside it */}
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
+        </Providers>
       </body>
     </html>
   );
