@@ -5,22 +5,23 @@ import { createContext, useContext, type ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { segmentedItemStyles, segmentedTrackStyles } from "./segmented-styles";
+
 type TabsVariant = "underline" | "segmented";
 
 const TabsVariantContext = createContext<TabsVariant>("underline");
 
 const listStyles: Record<TabsVariant, string> = {
   underline: "flex gap-6 border-b border-line",
-  segmented:
-    "inline-flex gap-1 self-start rounded-md border border-line bg-surface-muted p-1",
+  segmented: segmentedTrackStyles,
 };
 
-// Active tabs change shape as well as colour: an underline, or a raised pill.
+// Active tabs change shape as well as colour: an underline, or a raised,
+// outlined pill (shared with SegmentedControl).
 const triggerStyles: Record<TabsVariant, string> = {
   underline:
-    "-mb-px border-b-2 border-transparent pt-1 pb-2.5 data-[state=active]:border-accent",
-  segmented:
-    "rounded-sm px-3 py-1 data-[state=active]:bg-surface data-[state=active]:shadow-sm",
+    "inline-flex cursor-pointer items-center gap-2 type-label whitespace-nowrap text-muted transition-colors hover:text-ink data-[state=active]:text-ink [&_svg]:size-4 -mb-px border-b-2 border-transparent pt-1 pb-2.5 data-[state=active]:border-accent",
+  segmented: segmentedItemStyles,
 };
 
 type TabsProps = ComponentProps<typeof TabsPrimitive.Root> & {
@@ -67,11 +68,7 @@ export function TabsTrigger({
   const variant = useContext(TabsVariantContext);
   return (
     <TabsPrimitive.Trigger
-      className={cn(
-        "inline-flex cursor-pointer items-center gap-2 type-label whitespace-nowrap text-muted transition-colors hover:text-ink data-[state=active]:text-ink [&_svg]:size-4",
-        triggerStyles[variant],
-        className,
-      )}
+      className={cn(triggerStyles[variant], className)}
       {...props}
     />
   );

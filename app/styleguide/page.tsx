@@ -8,6 +8,7 @@ import {
   RadiusScale,
   SpacingScale,
 } from "@/components/styleguide/foundations";
+import { SegmentedControlDemo } from "@/components/styleguide/segmented-control-demo";
 import { Example, StyleguideSection } from "@/components/styleguide/section";
 import { TypeSpecimens } from "@/components/styleguide/type-specimens";
 import { Badge } from "@/components/ui/badge";
@@ -66,7 +67,7 @@ const sections = [
   { id: "forms", label: "Form fields" },
   { id: "cards", label: "Cards" },
   { id: "tables", label: "Tables" },
-  { id: "tabs", label: "Tabs" },
+  { id: "tabs", label: "Tabs & segmented" },
   { id: "overlays", label: "Tooltips & dialogs" },
 ];
 
@@ -405,8 +406,8 @@ export default function StyleguidePage() {
 
         <StyleguideSection
           id="tabs"
-          title="Tabs"
-          description="Arrow keys move between tabs and Home/End jump to the ends. Underline tabs switch sections; segmented tabs switch views of the same content."
+          title="Tabs and segmented controls"
+          description="Arrow keys move between options. Underline tabs switch sections; segmented tabs switch views of the same content. A segmented control looks the same but sets a value, so it’s a radio group."
         >
           <Example title="Underline">
             <Tabs defaultValue="details">
@@ -439,6 +440,12 @@ export default function StyleguidePage() {
                 The same events as rows, for power users.
               </TabsContent>
             </Tabs>
+          </Example>
+          <Example
+            title="Segmented control"
+            note="The selected option is outlined as well as raised: a white pill alone is 1.11:1 against the track, the outline is 3.28:1."
+          >
+            <SegmentedControlDemo />
           </Example>
         </StyleguideSection>
 
