@@ -1,6 +1,8 @@
 import { methods } from "./methods";
+import { people } from "./people";
 import type {
   AuditAction,
+  AuditEvent,
   FieldChange,
   LabRecord,
   Person,
@@ -166,3 +168,40 @@ export const auditActionLabels: Record<AuditAction, string> = {
   "changes-requested": "requested changes to",
   approved: "approved",
 };
+
+/**
+ * Where a record stands and who has it, from the viewer's point of view.
+ * Shown in the queue so nobody has to guess why a record is stuck.
+ */
+export function nextStep(record: LabRecord, viewer: Person): string {
+  const owner = people[record.ownerId];
+  const isOwner = viewer.id === owner.id;
+  const { version } = currentVersion(record);
+  switch (record.status) {
+    case "draft":
+      return isOwner ? "Complete and submit" : `Draft with ${owner.name}`;
+    case "awaiting-review":
+      return canReview(record, viewer)
+        ? `Review v${version}`
+        : "Waiting for QA review";
+    case "changes-requested":
+      return isOwner
+        ? "Make the requested changes"
+        : `With ${owner.name} for changes`;
+    case "approved":
+      return record.signature
+        ? `Approved by ${people[record.signature.signerId].name}`
+        : "Approved";
+  }
+}
+
+/** A record's most recent event of one kind, e.g. the last change request. */
+export function latestEvent(
+  events: readonly AuditEvent[],
+  recordId: string,
+  action: AuditAction,
+): AuditEvent | undefined {
+  return events.findLast(
+    (event) => event.recordId === recordId && event.action === action,
+  );
+}

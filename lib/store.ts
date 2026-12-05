@@ -36,7 +36,10 @@ type DemoState = {
   /** Null until saved data has loaded (or been seeded) in the browser. */
   data: DemoData | null;
   role: Role;
+  /** Whether the guided tour has been finished or skipped. */
+  tourSeen: boolean;
   setRole: (role: Role) => void;
+  setTourSeen: (seen: boolean) => void;
   resetDemo: () => void;
   saveDraft: (recordId: string, fields: RecordFields) => ActionResult;
   submitRecord: (
@@ -48,7 +51,7 @@ type DemoState = {
   approveRecord: (recordId: string, reason: string) => ActionResult;
 };
 
-type SavedState = Pick<DemoState, "data" | "role">;
+type SavedState = Pick<DemoState, "data" | "role" | "tourSeen">;
 
 type Actor = { actorId: PersonId; at: string };
 
@@ -111,8 +114,11 @@ export const useDemoStore = create<DemoState>()(
       return {
         data: null,
         role: DEFAULT_ROLE,
+        tourSeen: false,
         setRole: (role) => set({ role }),
-        // The role stays: resetting the data shouldn't move you to another view.
+        setTourSeen: (tourSeen) => set({ tourSeen }),
+        // The role and tour stay: resetting the data shouldn't move you to
+        // another view or replay the tour. "Take the tour" replays it.
         resetDemo: () => set({ data: createSeed(new Date()) }),
         saveDraft: (recordId, fields) =>
           run((data, actor) => saveDraft(data, { recordId, fields, ...actor })),
@@ -134,9 +140,10 @@ export const useDemoStore = create<DemoState>()(
       name: DEMO_STORAGE_KEY,
       version: STORAGE_VERSION,
       storage,
-      // Save the data and the role; actions are code, not state.
-      partialize: ({ data, role }) => ({ data, role }),
-      migrate: () => ({ data: null, role: DEFAULT_ROLE }),
+      // Save state, not actions. A save from before `tourSeen` existed simply
+      // lacks it, and the default merge fills in false: no version bump needed.
+      partialize: ({ data, role, tourSeen }) => ({ data, role, tourSeen }),
+      migrate: () => ({ data: null, role: DEFAULT_ROLE, tourSeen: false }),
       /*
        * The server can't see localStorage, so if the browser loaded saved data
        * while React was hydrating, its first render wouldn't match the

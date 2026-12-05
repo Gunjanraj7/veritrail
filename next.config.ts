@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  // The prototype's home is the queue. A redirect rather than a page, so
+  // "/app" never renders anything of its own.
+  async redirects() {
+    return [{ source: "/app", destination: "/app/queue", permanent: false }];
+  },
   // Tailwind v4 runs as a Turbopack loader in Next 16.5 (no PostCSS config).
   turbopack: {
     rules: {

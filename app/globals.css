@@ -269,6 +269,13 @@
     outline-offset: 2px;
   }
 
+  /* The element the guided tour is explaining. A dashed outline, so it reads
+     as "look here" and isn't mistaken for keyboard focus. */
+  [data-tour-active] {
+    outline: 2px dashed var(--color-focus);
+    outline-offset: 4px;
+  }
+
   /*
    * Safety net for people who ask for less motion: CSS animations and
    * transitions finish instantly. Motion (JS) animations get

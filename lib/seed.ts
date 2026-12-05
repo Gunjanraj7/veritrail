@@ -410,6 +410,11 @@ const stories: SeedStory[] = [
   },
 ];
 
+/** Every seeded record ID, so record pages can be built ahead of time. */
+export const seedRecordIds: readonly string[] = stories.map(
+  (story) => story.id,
+);
+
 /**
  * Builds a fresh copy of the demo data with times relative to `now`. All
  * stories' steps run in one timeline, oldest first, so audit event numbers

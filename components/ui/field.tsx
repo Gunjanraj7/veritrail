@@ -24,6 +24,8 @@ export function useFieldControl(): Partial<FieldControlProps> {
 }
 
 type FieldProps = {
+  /** Only when something else must point at the control, like an error summary link. */
+  id?: string;
   label: string;
   hint?: string;
   /** Shown under the control with an icon, and marks the control invalid. */
@@ -39,6 +41,7 @@ type FieldProps = {
  * focused.
  */
 export function Field({
+  id: idProp,
   label,
   hint,
   error,
@@ -46,7 +49,8 @@ export function Field({
   className,
   children,
 }: FieldProps) {
-  const id = useId();
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const control: FieldControlProps = {

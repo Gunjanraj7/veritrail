@@ -64,3 +64,22 @@ export function istDaysAgo(now: Date, daysAgo: number, time: string): string {
   );
   return new Date(istWallClockAsUtc - IST_OFFSET_MS).toISOString();
 }
+
+const dateKeyFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/**
+ * The IST calendar date as "YYYY-MM-DD": the format of <input type="date">,
+ * so date filters compare plain strings. Built from parts, not the formatted
+ * string, so it doesn't depend on the locale's separators.
+ */
+export function istDateKey(iso: string): string {
+  const parts: Record<string, string> = {};
+  for (const { type, value } of dateKeyFormatter.formatToParts(new Date(iso)))
+    parts[type] = value;
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}

@@ -11,6 +11,7 @@ import {
 import { SegmentedControlDemo } from "@/components/styleguide/segmented-control-demo";
 import { Example, StyleguideSection } from "@/components/styleguide/section";
 import { TypeSpecimens } from "@/components/styleguide/type-specimens";
+import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, IconButton } from "@/components/ui/button";
 import { buttonStyles } from "@/components/ui/button-styles";
@@ -64,6 +65,7 @@ const sections = [
   { id: "foundations", label: "Spacing & elevation" },
   { id: "buttons", label: "Buttons" },
   { id: "badges", label: "Badges & status" },
+  { id: "alerts", label: "Alerts" },
   { id: "forms", label: "Form fields" },
   { id: "cards", label: "Cards" },
   { id: "tables", label: "Tables" },
@@ -272,6 +274,33 @@ export default function StyleguidePage() {
               <Badge tone="success">Success</Badge>
               <Badge tone="warning">Warning</Badge>
               <Badge tone="danger">Danger</Badge>
+            </div>
+          </Example>
+        </StyleguideSection>
+
+        <StyleguideSection
+          id="alerts"
+          title="Alerts"
+          description="Banners for messages about the page or a task. Each tone has its own icon and the text stays dark on a pale tint, so the meaning doesn’t rest on colour."
+        >
+          <Example
+            title="Tones"
+            note="A banner that appears after an action gets role=“status” (or “alert” if urgent); one that’s there on page load stays silent."
+          >
+            <div className="flex flex-col gap-3">
+              <Alert title="Waiting for QA review">
+                Submitted 3 Dec 2026, 14:02 IST. You can’t edit it while it’s in
+                review.
+              </Alert>
+              <Alert tone="success" title="VT-0143 submitted for review">
+                It’s now waiting for QA review.
+              </Alert>
+              <Alert tone="warning" title="Out of specification">
+                94.1% is outside 95.0% to 105.0% of label claim.
+              </Alert>
+              <Alert tone="danger" title="Rohit requested changes to v2">
+                “Replicate 2 doesn’t match the raw data printout.”
+              </Alert>
             </div>
           </Example>
         </StyleguideSection>
