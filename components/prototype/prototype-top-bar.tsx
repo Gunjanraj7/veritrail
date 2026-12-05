@@ -1,16 +1,11 @@
 "use client";
 
-import {
-  ArrowLeft,
-  ClipboardCheck,
-  FlaskConical,
-  History,
-  Inbox,
-  ScrollText,
-} from "lucide-react";
+import { ArrowLeft, History, Inbox } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { roleIcons } from "@/components/shared/role-icons";
+import { Avatar } from "@/components/ui/avatar";
 import {
   SegmentedControl,
   type SegmentedOption,
@@ -22,12 +17,6 @@ import type { Role } from "@/lib/types";
 import { useHydrated } from "@/lib/use-hydrated";
 
 import { ResetDemoDialog } from "./reset-demo-dialog";
-
-const roleIcons = {
-  scientist: FlaskConical,
-  reviewer: ClipboardCheck,
-  auditor: ScrollText,
-} as const;
 
 const roleOptions: SegmentedOption<Role>[] = roles.map((role) => ({
   value: role,
@@ -132,12 +121,7 @@ export function PrototypeTopBar() {
           >
             {hydrated && (
               <>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-8 items-center justify-center rounded-full bg-accent-subtle text-xs font-semibold text-accent"
-                >
-                  {initials(persona.fullName)}
-                </span>
+                <Avatar fullName={persona.fullName} />
                 <span>
                   <span className="sr-only">Signed in as </span>
                   <span className="font-medium text-ink">
@@ -153,11 +137,4 @@ export function PrototypeTopBar() {
       </div>
     </header>
   );
-}
-
-function initials(fullName: string): string {
-  return fullName
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
 }

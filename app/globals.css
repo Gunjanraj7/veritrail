@@ -170,6 +170,46 @@
 }
 
 /*
+ * Case-study screen mockups, part 1: `wire:` styles an element for the
+ * wireframe view, when an ancestor has data-fidelity="wireframe". :is() adds
+ * specificity, so a wire: class always beats the element's normal look
+ * without a class-merging library.
+ */
+@custom-variant wire (&:is([data-fidelity="wireframe"] *));
+
+/*
+ * Case-study screen mockups, part 2: they're coded at a 1280px design width
+ * and scale to fit their frame like an image. --mock-u is one "rem" of the
+ * mockup, measured against the frame (a size container, so 100cqw is its
+ * width). Every spacing, radius and type token is redefined from it inside,
+ * so the real components shrink in proportion. CSS only: no JS, and no
+ * layout shift while the page loads.
+ */
+@utility mock-screen {
+  --mock-u: calc(100cqw / 80);
+  font-size: var(--mock-u);
+  --spacing: calc(var(--mock-u) * 0.25);
+  --radius-sm: calc(var(--mock-u) * 0.25);
+  --radius-md: calc(var(--mock-u) * 0.375);
+  --radius-lg: calc(var(--mock-u) * 0.625);
+  --radius-xl: var(--mock-u);
+  --text-xs: calc(var(--mock-u) * 0.75);
+  --text-xs--line-height: var(--mock-u);
+  --text-sm: calc(var(--mock-u) * 0.875);
+  --text-sm--line-height: calc(var(--mock-u) * 1.25);
+  --text-base: var(--mock-u);
+  --text-base--line-height: calc(var(--mock-u) * 1.5);
+  --text-lg: calc(var(--mock-u) * 1.125);
+  --text-lg--line-height: calc(var(--mock-u) * 1.75);
+  --text-xl: calc(var(--mock-u) * 1.25);
+  --text-xl--line-height: calc(var(--mock-u) * 1.75);
+  --text-2xl: calc(var(--mock-u) * 1.5);
+  --text-2xl--line-height: calc(var(--mock-u) * 2);
+  --text-3xl: calc(var(--mock-u) * 2);
+  --text-3xl--line-height: calc(var(--mock-u) * 2.5);
+}
+
+/*
  * Text styles: the named styles pages and components use, like text styles in
  * Figma. Each pairs a size from the scale with a weight and tracking, so a
  * heading looks the same everywhere. Raw text-* sizes stay for one-offs.

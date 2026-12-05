@@ -78,6 +78,24 @@ export function TableHead({
   );
 }
 
-export function TableCell({ className, ...props }: ComponentProps<"td">) {
-  return <td className={cn("px-4 py-3 align-middle", className)} {...props} />;
+type TableCellProps = ComponentProps<"td"> & {
+  /** `top` for rows whose cells wrap to different heights, so text lines up. */
+  verticalAlign?: "middle" | "top";
+};
+
+export function TableCell({
+  verticalAlign = "middle",
+  className,
+  ...props
+}: TableCellProps) {
+  return (
+    <td
+      className={cn(
+        "px-4 py-3",
+        verticalAlign === "top" ? "align-top" : "align-middle",
+        className,
+      )}
+      {...props}
+    />
+  );
 }

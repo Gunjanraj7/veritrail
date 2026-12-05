@@ -5,9 +5,9 @@ import { diffWords, type ChangeObject } from "diff";
  * tints: three cues, so a change reads in greyscale too. Screen readers don't
  * announce <del>/<ins> by default, so each change starts with hidden words.
  */
-const removedStyles =
+export const removedStyles =
   "rounded-sm bg-danger-subtle px-0.5 text-danger line-through decoration-1";
-const addedStyles =
+export const addedStyles =
   "rounded-sm bg-success-subtle px-0.5 text-success underline decoration-1 underline-offset-2";
 
 /*

@@ -1,17 +1,16 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { useMemo, useSyncExternalStore } from "react";
 
 import {
   contrastRatio,
   meetsAA,
-  parseRgb,
   toHex,
   WCAG_AA,
   type ContrastKind,
   type Rgb,
 } from "@/lib/contrast";
+import { useCssColours } from "@/lib/use-css-colours";
 import { cn } from "@/lib/utils";
 
 type ContrastCheck = { fg: string; bg: string; kind: ContrastKind };
@@ -164,53 +163,7 @@ const cssVars = [
   ...primitives.map(primitiveVar),
 ];
 
-let cachedSnapshot: string | undefined;
-
-/**
- * Lets the browser resolve every token through a probe element, so var()
- * chains, any colour format and future theme overrides all come back as
- * plain rgb(). A missing token falls back to transparent and is reported.
- * Cached, because tokens don't change while the page is open.
- */
-function readColours(): string {
-  if (cachedSnapshot === undefined) {
-    const probe = document.createElement("span");
-    document.body.append(probe);
-    const colours: Record<string, string | null> = {};
-    for (const name of new Set(cssVars)) {
-      probe.style.color = `var(${name}, transparent)`;
-      const value = getComputedStyle(probe).color;
-      colours[name] = /,\s*0\)$|\/\s*0\)$/.test(value) ? null : value;
-    }
-    probe.remove();
-    cachedSnapshot = JSON.stringify(colours);
-  }
-  return cachedSnapshot;
-}
-
-const subscribe = () => () => {};
-const getServerSnapshot = () => "";
-
 type ColourMap = ReadonlyMap<string, Rgb>;
-
-function useResolvedColours(): ColourMap | null {
-  const snapshot = useSyncExternalStore(
-    subscribe,
-    readColours,
-    getServerSnapshot,
-  );
-  return useMemo(() => {
-    if (!snapshot) return null;
-    const map = new Map<string, Rgb>();
-    for (const [name, value] of Object.entries(
-      JSON.parse(snapshot) as Record<string, string | null>,
-    )) {
-      const rgb = value ? parseRgb(value) : null;
-      if (rgb) map.set(name, rgb);
-    }
-    return map;
-  }, [snapshot]);
-}
 
 function hexFor(colours: ColourMap | null, name: string): string {
   if (!colours) return "…";
@@ -279,7 +232,7 @@ function ContrastResult({
 
 /** Colour tokens with live values and WCAG contrast, read from the real CSS. */
 export function ColourTokens() {
-  const colours = useResolvedColours();
+  const colours = useCssColours(cssVars);
 
   return (
     <div className="flex flex-col gap-10">
