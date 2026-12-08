@@ -131,7 +131,7 @@ export default function StyleguidePage() {
         </ul>
       </nav>
 
-      <main className="flex min-w-0 flex-col gap-16">
+      <main id="main" className="flex min-w-0 flex-col gap-16">
         <header>
           <TextLink
             href="/"
@@ -400,7 +400,7 @@ export default function StyleguidePage() {
           title="Tables"
           description="Real table markup with column headers, so screen readers can announce them. Monospaced IDs and tabular numbers keep columns aligned; the table scrolls sideways instead of squashing on narrow screens."
         >
-          <Table>
+          <Table label="Sample records">
             <TableCaption srOnly>Sample records in a review queue</TableCaption>
             <TableHeader>
               <TableRow>

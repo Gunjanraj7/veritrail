@@ -1,0 +1,11 @@
+import type { MetadataRoute } from "next";
+
+import { site } from "@/lib/site";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    // The style guide is an internal page; it also says noindex itself.
+    rules: { userAgent: "*", allow: "/", disallow: "/styleguide" },
+    sitemap: `${site.url}/sitemap.xml`,
+  };
+}

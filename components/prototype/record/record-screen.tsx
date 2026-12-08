@@ -22,7 +22,7 @@ import {
 } from "@/lib/records";
 import { formatDateTime } from "@/lib/time";
 import type { LabRecord, Person } from "@/lib/types";
-import { useDemoData, usePersona } from "@/lib/use-demo";
+import { useDemoData, useIsCompact, usePersona } from "@/lib/use-demo";
 
 import { DemoLoading, PrototypeMain } from "../prototype-main";
 import { SpecFlag } from "../spec-flag";
@@ -39,6 +39,7 @@ type TabValue = "edit" | "changes" | "details" | "history";
 export function RecordScreen({ recordId }: { recordId: string }) {
   const data = useDemoData();
   const persona = usePersona();
+  const compact = useIsCompact();
   const [notice, setNotice] = useState("");
   const noticeBanner = useRef<HTMLDivElement>(null);
 
@@ -60,8 +61,9 @@ export function RecordScreen({ recordId }: { recordId: string }) {
   const current = currentVersion(record);
   const previous = previousVersion(record);
   const owner = people[record.ownerId];
-  const editable = canEdit(record, persona);
-  const reviewable = canReview(record, persona);
+  // On a small screen everything is read-only; the reason says so.
+  const editable = canEdit(record, persona) && !compact;
+  const reviewable = canReview(record, persona) && !compact;
   const outOfSpec = specStatus(current.fields) === "out-of-spec";
   const changeRequest =
     record.status === "changes-requested"
@@ -124,7 +126,10 @@ export function RecordScreen({ recordId }: { recordId: string }) {
           !editable && (
             <p className="flex max-w-xs items-start gap-2 type-body-sm text-muted">
               <Lock aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              {readOnlyReason(record, persona)}
+              {compact &&
+              (canEdit(record, persona) || canReview(record, persona))
+                ? "Read-only on a small screen: open this record on a laptop to edit or review it."
+                : readOnlyReason(record, persona)}
             </p>
           )
         )}
@@ -157,7 +162,12 @@ export function RecordScreen({ recordId }: { recordId: string }) {
           </Alert>
         )}
         {record.signature && (
-          <SignatureStamp record={record} signature={record.signature} />
+          // A notice only appears after an action here, so a stamp with one was just signed.
+          <SignatureStamp
+            record={record}
+            signature={record.signature}
+            settle={notice !== ""}
+          />
         )}
         {outOfSpec && !editable && (
           <Alert tone="warning" title="Out of specification">
@@ -169,7 +179,7 @@ export function RecordScreen({ recordId }: { recordId: string }) {
 
       {/* Keyed so a new role or status starts on that view's first tab. */}
       <Tabs
-        key={`${persona.role}-${record.status}`}
+        key={`${persona.role}-${record.status}-${compact}`}
         defaultValue={tabs[0].value}
         className="mt-8"
       >

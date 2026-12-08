@@ -21,7 +21,7 @@ export function NextSteps() {
         {testPlan.intro}
       </p>
 
-      <Table className="mt-8">
+      <Table label="Usability test tasks" className="mt-8">
         <TableCaption srOnly>
           Usability test tasks, in session order, with what success looks like
         </TableCaption>

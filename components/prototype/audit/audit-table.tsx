@@ -21,7 +21,7 @@ import { ActionBadge } from "./action-meta";
  */
 export function AuditTable({ events }: { events: readonly AuditEvent[] }) {
   return (
-    <Table>
+    <Table label="Audit events">
       <TableCaption srOnly>Audit events, newest first</TableCaption>
       <TableHeader>
         <TableRow>

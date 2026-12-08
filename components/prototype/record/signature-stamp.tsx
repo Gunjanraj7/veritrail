@@ -1,4 +1,7 @@
+"use client";
+
 import { CircleCheck, CircleAlert, ShieldCheck } from "lucide-react";
+import * as m from "motion/react-m";
 
 import { Badge } from "@/components/ui/badge";
 import { people } from "@/lib/people";
@@ -11,26 +14,45 @@ import { isSignatureValid } from "@/lib/workflow";
  * role), when, what the signature means, why, and which exact version. The
  * fingerprint is re-checked on every render, so tampering with saved data
  * shows up here.
+ *
+ * `settle` plays once, right after signing: the stamp lands with a little
+ * weight, like a rubber stamp, then the shield turns upright. A stamp that
+ * was already there on page load doesn't move.
  */
 export function SignatureStamp({
   record,
   signature,
+  settle = false,
 }: {
   record: LabRecord;
   signature: Signature;
+  settle?: boolean;
 }) {
   const signer = people[signature.signerId];
   const valid = isSignatureValid(record);
 
   return (
-    <section
+    <m.section
       aria-labelledby="signature-title"
       className="rounded-lg border-2 border-success/40 bg-surface p-5 shadow-sm"
+      initial={settle ? { opacity: 0, scale: 1.06, y: -8 } : false}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 420, damping: 28 }}
     >
       <div className="flex flex-wrap items-start gap-4">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-success-subtle text-success">
+        <m.span
+          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-success-subtle text-success"
+          initial={settle ? { scale: 0.6, rotate: -20 } : false}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{
+            type: "spring",
+            stiffness: 300,
+            damping: 14,
+            delay: 0.2,
+          }}
+        >
           <ShieldCheck aria-hidden="true" className="size-5" />
-        </span>
+        </m.span>
         <div className="min-w-0 flex-1">
           <h2 id="signature-title" className="type-h4">
             Approved with an electronic signature
@@ -70,6 +92,6 @@ export function SignatureStamp({
           </p>
         </div>
       </div>
-    </section>
+    </m.section>
   );
 }

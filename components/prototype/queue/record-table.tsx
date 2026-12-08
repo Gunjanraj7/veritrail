@@ -43,7 +43,7 @@ export function RecordTable({
   className,
 }: RecordTableProps) {
   return (
-    <Table data-tour="queue-table" className={className}>
+    <Table data-tour="queue-table" label={caption} className={className}>
       <TableCaption srOnly>{caption}</TableCaption>
       <TableHeader>
         <TableRow>

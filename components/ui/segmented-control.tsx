@@ -51,7 +51,9 @@ export function SegmentedControl<T extends string>({
   }
 
   return (
-    <div className={cn("flex items-center gap-3", className)}>
+    <div
+      className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", className)}
+    >
       <span id={labelId} className="type-label text-muted">
         {label}
       </span>
@@ -71,7 +73,9 @@ export function SegmentedControl<T extends string>({
               value={optionValue}
               className={segmentedItemStyles}
             >
-              {Icon && <Icon aria-hidden="true" />}
+              {/* The icons are decoration: on a phone they make way, so
+                  three roles fit across 360px. */}
+              {Icon && <Icon aria-hidden="true" className="max-sm:hidden" />}
               {optionLabel}
             </RadioGroup.Item>
           ),

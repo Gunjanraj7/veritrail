@@ -12,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { canEdit, canReview } from "@/lib/records";
 import { useDemoStore } from "@/lib/store";
 import type { LabRecord, Person } from "@/lib/types";
-import { useDemoData, usePersona } from "@/lib/use-demo";
+import { useDemoData, useIsCompact, usePersona } from "@/lib/use-demo";
 
 import { GuidedTour } from "../guided-tour";
 import { DemoLoading, PrototypeMain } from "../prototype-main";
@@ -24,6 +24,8 @@ const TOUR_RECORD_ID = "VT-0142";
 export function QueueScreen() {
   const data = useDemoData();
   const persona = usePersona();
+  // The tour points at controls a small screen hides or squeezes.
+  const compact = useIsCompact();
   const tourSeen = useDemoStore((state) => state.tourSeen);
   const setTourSeen = useDemoStore((state) => state.setTourSeen);
   const searchParams = useSearchParams();
@@ -67,14 +69,16 @@ export function QueueScreen() {
               Open the audit trail
             </Link>
           )}
-          <Button
-            ref={tourButton}
-            variant="ghost"
-            onClick={() => setTourSeen(false)}
-          >
-            <Compass aria-hidden="true" />
-            Take the tour
-          </Button>
+          {!compact && (
+            <Button
+              ref={tourButton}
+              variant="ghost"
+              onClick={() => setTourSeen(false)}
+            >
+              <Compass aria-hidden="true" />
+              Take the tour
+            </Button>
+          )}
         </div>
       </div>
 
@@ -155,7 +159,7 @@ export function QueueScreen() {
         </Tabs>
       )}
 
-      {!tourSeen && <GuidedTour onFinish={finishTour} />}
+      {!tourSeen && !compact && <GuidedTour onFinish={finishTour} />}
     </PrototypeMain>
   );
 }

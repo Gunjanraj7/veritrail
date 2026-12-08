@@ -190,7 +190,7 @@ function SideBySide({
   afterLabel: string;
 }) {
   return (
-    <Table>
+    <Table label="Changed fields">
       <TableCaption srOnly>
         Changed fields: {beforeLabel} before, {afterLabel} after
       </TableCaption>

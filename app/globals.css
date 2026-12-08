@@ -144,6 +144,9 @@
   --animate-fade-out: fade-out 100ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-pop-in: pop-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-pop-out: pop-out 120ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  /* Diff highlights: the tint arrives just after the text, so the eye goes
+     to what changed. `backwards` keeps it clear during the delay. */
+  --animate-highlight-in: highlight-in 600ms ease-out 150ms backwards;
 
   @keyframes fade-in {
     from {
@@ -167,6 +170,11 @@
       transform: scale(0.98);
     }
   }
+  @keyframes highlight-in {
+    from {
+      background-color: transparent;
+    }
+  }
 }
 
 /*
@@ -186,7 +194,14 @@
  * layout shift while the page loads.
  */
 @utility mock-screen {
-  --mock-u: calc(100cqw / 80);
+  /* On a phone the whole screen would be too small to read, so it's drawn
+     wider than the frame and cropped, like a zoomed-in screenshot. */
+  --mock-w: 100cqw;
+  @container (width < 36rem) {
+    --mock-w: 170cqw;
+  }
+  width: var(--mock-w);
+  --mock-u: calc(var(--mock-w) / 80);
   font-size: var(--mock-u);
   --spacing: calc(var(--mock-u) * 0.25);
   --radius-sm: calc(var(--mock-u) * 0.25);

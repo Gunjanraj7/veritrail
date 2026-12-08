@@ -1,5 +1,7 @@
 import { diffWords, type ChangeObject } from "diff";
 
+import { cn } from "@/lib/utils";
+
 /*
  * Removed text is struck through and added text underlined, on red and green
  * tints: three cues, so a change reads in greyscale too. Screen readers don't
@@ -17,9 +19,13 @@ export const addedStyles =
  */
 const wordSegmenter = new Intl.Segmenter("en", { granularity: "word" });
 
+// In the live diff the tints fade in, to lead the eye to what changed. The
+// case-study pictures share the styles above but stay still.
+const arrive = "motion-safe:animate-highlight-in";
+
 function Removed({ children }: { children: string }) {
   return (
-    <del className={removedStyles}>
+    <del className={cn(removedStyles, arrive)}>
       <span className="sr-only">Removed: </span>
       {children}
     </del>
@@ -28,7 +34,7 @@ function Removed({ children }: { children: string }) {
 
 function Added({ children }: { children: string }) {
   return (
-    <ins className={addedStyles}>
+    <ins className={cn(addedStyles, arrive)}>
       <span className="sr-only">Added: </span>
       {children}
     </ins>
