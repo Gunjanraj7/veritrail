@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private planning docs: kept local, never published
+/SPEC.md
+/CLAUDE.md

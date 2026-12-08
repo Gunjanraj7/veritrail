@@ -10,8 +10,8 @@ import { Problem } from "@/components/case-study/problem";
 import { PrototypePreview } from "@/components/case-study/prototype-preview";
 
 /*
- * The case study, in the section order all three portfolio projects share
- * (SPEC §0). Server-rendered and static: the only client code is the
+ * The case study, in the section order all three of my portfolio projects
+ * share. Server-rendered and static: the only client code is the
  * wireframe/final switch and the live contrast readout.
  */
 export default function CaseStudyPage() {

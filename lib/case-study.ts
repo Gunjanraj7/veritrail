@@ -2,7 +2,7 @@
  * Every word on the case study page lives here, so editing the story never
  * means touching layout code.
  *
- * Honesty rules (see CLAUDE.md): personas are proto-personas, nothing here
+ * Honesty rules: personas are proto-personas, nothing here
  * is presented as research, and "results" are a test plan, not outcomes.
  */
 

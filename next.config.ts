@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // CLAUDE.md is this repo's single rules file for coding agents, so stop
-  // `next dev` from generating a parallel AGENTS.md (rules + upgrade blocks).
+  // Coding-agent rules live in one local file, so stop `next dev` from
+  // generating a parallel AGENTS.md (rules + upgrade blocks).
   agentRules: false,
   experimental: {
     agentUpgrade: false,

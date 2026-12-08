@@ -5,7 +5,7 @@ const links = [
   { label: "GitHub", href: site.githubUrl },
 ].filter((link): link is { label: string; href: string } => link.href !== null);
 
-// The same small footer ships on all three portfolio projects (SPEC §0).
+// The same small footer ships on all three of my portfolio projects.
 // The links leave the site, so they're plain <a> elements, not next/link.
 export function SiteFooter() {
   return (

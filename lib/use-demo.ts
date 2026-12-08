@@ -42,7 +42,7 @@ export function useMediaQuery(query: string): boolean {
 }
 
 /**
- * Below 768px the prototype is read-only (SPEC §6b): the record form, the
+ * Below 768px the prototype is read-only: the record form, the
  * diff and the signature dialog are built for a laptop. Matches Tailwind's
  * `md` breakpoint, so CSS and logic switch at the same width.
  */
